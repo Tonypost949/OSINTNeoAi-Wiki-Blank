@@ -45,3 +45,10 @@ asks pre-written, no contact without approval, nothing sent from this layer.
 Sample: sample/protege-sample.js -> 5 gaps filed (unresolved bank, no date,
 no document, unexplained closure, Bank of America holder), user sees only
 "being followed up in the background (5 open items)".
+
+## Maestro × AI Studio loop (2026-12-26)
+Tony: Maestro works with Google AI Studio too, terminals. Wired:
+.maestro/ flows (web guest, Android template, Neo Radio regression),
+scripts/maestro-ai-studio-loop.sh (fail-closed), MAESTRO_AI_STUDIO_LOOP.md.
+Export from AI Studio -> repo -> terminal build -> Maestro login+guest
+-> fix in AI Studio -> repeat. Shipped = tested exact source.

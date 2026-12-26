@@ -1,0 +1,14 @@
+# Wiki Blank — guest flow, web export (AI Studio export served locally or deployed)
+# Run: WIKI_URL=http://127.0.0.1:8765 maestro test .maestro/wiki-blank-web.yaml
+url: ${WIKI_URL}
+---
+- launchApp
+- assertVisible: "Tell your story"
+- assertVisible: "Build my page"
+- tapOn: "Try sample story"
+- assertVisible: "Tom"
+- assertVisible: "Bank of America"
+- assertVisible: "Evidence calendar"
+# Protege: filtered line only, no raw machinery
+- assertVisible: ".*being followed up in the background.*"
+- assertNotVisible: "TARGETS"

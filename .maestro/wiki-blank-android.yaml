@@ -1,0 +1,12 @@
+# Wiki Blank / any AI Studio Android export — guest flow template
+# Run: APP_ID=<package> maestro test .maestro/wiki-blank-android.yaml
+# Login flow: duplicate this file, replace guest tap with sign-in steps,
+# use a test account only. BOTH flows must pass (Tony standard 2026-12-26).
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Tell your story"
+- tapOn: "Try sample story"
+- assertVisible: "Tom"
+- assertVisible: "Bank of America"

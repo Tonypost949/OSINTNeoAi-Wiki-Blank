@@ -7,3 +7,9 @@ Build "OSINTNeoAi Wiki Blank": blank page, ONE free-form story input. As user te
 
 Source of truth: https://github.com/Tonypost949/OSINTNeoAi-Wiki-Blank (index.html, protege/followup.js, blood/main.blood)
 Vice versa: export AI Studio source back into this repo, test, push.
+
+## Maestro test gate (2026-12-26)
+After creating/fixing in AI Studio: export source to repo, build in
+terminal, run Maestro flows (.maestro/, scripts/maestro-ai-studio-loop.sh)
+login + guest, every button. Fail = fix in AI Studio, re-export, retest.
+No Maestro pass on exact exported build = not done, do not ship.

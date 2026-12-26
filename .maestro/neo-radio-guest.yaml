@@ -1,0 +1,10 @@
+# Neo Radio — guest regression template (the half-working failure, 2026-12-26)
+# Every button that failed gets a line here; add lines, never delete.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- tapOn: "CONTINUE WITHOUT SIGNING IN"
+- assertNotVisible: ".*token is invalid.*"
+- tapOn: "PLAY"
+- assertVisible: "PAUSE"
