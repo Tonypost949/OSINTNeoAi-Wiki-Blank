@@ -1,0 +1,50 @@
+namespace wiki_blank
+
+// Core compiler rules for blank -> Wikipedia-standard workspace.
+// Atom = single word. Pages build in first-mention order.
+// Ledger: first mention immutable, resolution is a new event, never back-write.
+
+pub fn valid_mention_order(first: i64, second: i64) -> bool {
+    first < second
+}
+
+pub fn ledger_append_only(existing_events: i64, new_events: i64) -> bool {
+    new_events >= existing_events
+}
+
+pub fn is_divergence(baseline_mentions: i64, story_mentions: i64) -> bool {
+    story_mentions > 0 && baseline_mentions == 0
+}
+
+pub fn page_verdict(order_ok: bool, ledger_ok: bool) -> str {
+    if order_ok && ledger_ok {
+        "OK: page builds in mention order, ledger append-only\n"
+    } else {
+        "REFUSED: build order or ledger rule broken\n"
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("Wiki blank compiler (Blood)\n")?
+    std.sys.Stdio.write_out("Sample: Tom(0) -> bank(1) -> Bank of America resolves bank(2)\n")?
+    std.sys.Stdio.write_out(page_verdict(valid_mention_order(0, 1), ledger_append_only(2, 3)))?
+    std.sys.Stdio.write_out(page_verdict(valid_mention_order(1, 0), ledger_append_only(3, 2)))?
+    if is_divergence(0, 1) {
+        std.sys.Stdio.write_out("DIVERGENCE: story-only fact, red lens + own graph node\n")?
+    }
+}
+
+test "mention order" {
+    assert valid_mention_order(0, 1)
+    assert valid_mention_order(1, 0) == false
+}
+
+test "ledger append only" {
+    assert ledger_append_only(2, 3)
+    assert ledger_append_only(3, 2) == false
+}
+
+test "divergence" {
+    assert is_divergence(0, 1)
+    assert is_divergence(1, 1) == false
+}

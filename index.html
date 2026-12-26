@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OsintNeoAi — Blank Workspace</title>
+<style>
+body{font-family:Georgia,serif;margin:0;background:#f8f9fa;color:#202122}
+header{background:#fff;border-bottom:1px solid #a2a9b1;padding:10px 20px;display:flex;gap:16px;align-items:center}
+header b{font-size:20px} .tabs button{margin:2px;padding:6px 10px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;background:#fff;padding:24px 32px;min-height:80vh}
+textarea{width:100%;height:110px;font-size:17px;padding:12px;box-sizing:border-box}
+button.go{background:#36c;color:#fff;border:0;padding:10px 22px;font-size:16px;cursor:pointer;margin:8px 0}
+h1{font-weight:normal;border-bottom:1px solid #a2a9b1;padding-bottom:6px}
+.infobox{float:right;width:270px;border:1px solid #a2a9b1;background:#f8f9fa;padding:10px;margin:0 0 12px 16px;font-size:14px}
+.infobox th{text-align:left;padding:3px 6px}.infobox caption{font-weight:bold;font-size:16px;padding:6px}
+a{color:#36c;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+.gap{color:#72777d;font-style:italic}.divergence{background:#fee7e6;border-left:4px solid #d33;padding:8px 12px}
+#ledger,#graph{font-family:monospace;font-size:13px;background:#f8f9fa;border:1px solid #a2a9b1;padding:12px;white-space:pre-wrap;clear:both}
+label{font-family:sans-serif}
+</style></head><body>
+<header><b>OsintNeoAi</b><span>blank workspace — tell your story, page builds itself</span></header>
+<main>
+<div id="blank">
+<h1>Tell your story</h1>
+<textarea id="story" placeholder="Hi, my name is Tom and I went to Bank of America..."></textarea>
+<button class="go" onclick="compile()">Build my page</button>
+<button onclick="sample()">Try sample story</button>
+</div>
+<div class="tabs" id="tabs"></div>
+<label><input type="checkbox" id="lens" onchange="render()"> Divergence lens (red = story-only, not on baseline)</label>
+<article id="page"></article>
+<h2>Evidence calendar</h2><div id="calendar">—</div>
+<h2>Legal (organic — only laws your story raises)</h2><div id="legal">None raised yet. Blank = not yet documented.</div>
+<button onclick="exportCSV()">Export ledger CSV (court / Excel)</button>
+<h2>Graph (entities / links)</h2><div id="graph">—</div>
+<h2>Ledger (first mention, append-only)</h2><div id="ledger">—</div>
+</main>
+<div id="protege-status"></div>
+<script src="protege/followup.js"></script>
+<script>
+let entities=[],ledger=[],current=0,sentences=[];
+const KNOWN={'Bank of America':'Company','Wells Fargo':'Company','Huntington Beach':'Place'};
+function sample(){document.getElementById('story').value="Hi, my name is Tom and I went to the bank. The bank was Bank of America in Huntington Beach. Tom said the branch closed his account with no warning and nobody would explain why.";compile()}
+function addEntity(name,type,pos){
+ let e=entities.find(x=>x.name.toLowerCase()===name.toLowerCase());
+ if(!e){e={name,type:type||'Topic',order:entities.length,pos,mentions:0};entities.push(e);
+  ledger.push('#'+ledger.length+' FIRST MENTION '+name+' ('+e.type+') @word '+pos+' coin=0 hash='+(ledger.length*2654435761%100000000).toString(16));}
+ e.mentions++;return e}
+function compile(){
+ entities=[];ledger=[];const text=document.getElementById('story').value.trim();if(!text)return;
+ sentences=text.split(/(?<=[.!?])\s+/);
+ // mention order scan, word by word (atom = word)
+ const words=text.split(/\s+/);
+ let i=0;
+ while(i<words.length){
+   let matched=false;
+   for(const k of Object.keys(KNOWN)){const kw=k.split(' ');
+     if(words.slice(i,i+kw.length).join(' ').replace(/[^A-Za-z ]/g,'')===k){
+       // generic resolution: 'bank' -> Bank of America is a ledger event, no back-write
+       const generic=entities.find(e=>e.name.toLowerCase()==='bank');
+       if(generic&&k==='Bank of America')ledger.push('#'+ledger.length+' RESOLVE bank -> Bank of America @word '+i);
+       addEntity(k,KNOWN[k],i);i+=kw.length;matched=true;break}}
+   if(matched)continue;
+   const w=words[i].replace(/[^A-Za-z'-]/g,'');
+   if(/^[A-Z][a-z]+$/.test(w)&&i>0||/name is ([A-Z][a-z]+)/.test(words.slice(Math.max(0,i-2),i+1).join(' ')))
+     if(!['Hi','The','Tom said'].includes(w))addEntity(w,w==='Tom'?'Person':'Topic',i);
+   if(w.toLowerCase()==='bank')addEntity('bank','Company (generic, unresolved)',i);
+   i++}
+ current=0;if(window.Protege){Protege.run(text,entities);document.getElementById("protege-status").textContent=Protege.filteredView()}render()}
+function render(){
+ document.getElementById('tabs').innerHTML=entities.map((e,j)=>
+  `<button onclick="current=${j};render()">${j+1}. ${e.name}</button>`).join('');
+ const e=entities[current];if(!e)return;
+ const mine=sentences.filter(s=>s.toLowerCase().includes(e.name.toLowerCase().split(' ')[0]));
+ const lens=document.getElementById('lens').checked;
+ const linked=t=>{let o=t;entities.forEach(x=>{o=o.replaceAll(x.name,`<a onclick="current=${entities.indexOf(x)};render()">${x.name}</a>`)});return o};
+ document.getElementById('page').innerHTML=`
+ <table class="infobox"><caption>${e.name}</caption>
+ <tr><th>Type</th><td>${e.type}</td></tr>
+ <tr><th>First mentioned</th><td>word ${e.pos} (build #${e.order+1})</td></tr>
+ <tr><th>Mentions</th><td>${e.mentions}</td></tr>
+ <tr><th>Source</th><td>Your story (ledger)</td></tr></table>
+ <h1>${e.name}</h1>
+ <p><b>${e.name}</b> — ${mine.length?linked(mine[0]):'<span class="gap">Not yet told. Gap = untold, not error.</span>'}</p>
+ <h2>Story</h2>${mine.map(s=>`<p class="${lens?'divergence':''}">${linked(s)}<sup>[ledger]</sup></p>`).join('')||'<p class="gap">No story yet.</p>'}
+ <h2>History</h2><p class="gap">Not told yet — enrichment fills later, story never rewritten.</p>
+ <h2>See also</h2><p>${entities.filter(x=>x!==e).map(x=>`<a onclick="current=${entities.indexOf(x)};render()">${x.name}</a>`).join(' · ')}</p>
+ <h2>References</h2><ol><li>First-mention ledger, event for ${e.name}.</li></ol>`;
+ document.getElementById('graph').textContent=entities.map((x,j)=>
+  `[${x.type}] ${x.name}`+(j?'  <-- mentioned after '+entities[j-1].name:'  (seed)')).join('\n');
+ document.getElementById('ledger').textContent=ledger.join('\n');
+ const dates=(document.getElementById('story').value.match(/\b(19|20)\d{2}(-\d{2}-\d{2})?\b/g)||[]);
+ document.getElementById('calendar').textContent=dates.length?dates.map((d,j)=>(j+1)+'. '+d).join('\n'):'No dates in story yet — card stays open.';
+ const laws=(document.getElementById('story').value.match(/\b(law|statute|court|police|sheriff|evict\w*)\b/gi)||[]);
+ document.getElementById('legal').textContent=laws.length?'Raised by story: '+[...new Set(laws)].join(', ')+' — title+statute+official link to attach. NOT YET DOCUMENTED':'None raised yet. Blank = not yet documented.'}
+function exportCSV(){const blob=new Blob(['seq,event\n'+ledger.map((l,j)=>j+',"'+l.replaceAll('"','""')+'"').join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ledger.csv';a.click()}
+</script></body></html>

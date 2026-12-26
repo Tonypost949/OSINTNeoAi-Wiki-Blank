@@ -1,0 +1,21 @@
+[Person] Tom  (seed)
+[Company (generic, unresolved)] bank  <-- mentioned after Tom
+[Company] Bank of America  <-- mentioned after bank
+[Place] Huntington Beach  <-- mentioned after Bank of America
+#0 FIRST MENTION Tom (Person) @word 4 coin=0 hash=0
+#1 FIRST MENTION bank (Company (generic, unresolved)) @word 10 coin=0 hash=33e9fb1
+#2 RESOLVE bank -> Bank of America @word 14
+#3 FIRST MENTION Bank of America (Company) @word 14 coin=0 hash=3c5fe13
+#4 FIRST MENTION Huntington Beach (Place) @word 18 coin=0 hash=10ebcc4
+
+ <table class="infobox"><caption>Tom</caption>
+ <tr><th>Type</th><td>Person</td></tr>
+ <tr><th>First mentioned</th><td>word 4 (build #1)</td></tr>
+ <tr><th>Mentions</th><td>2</td></tr>
+ <tr><th>Source</th><td>Your story (ledger)</td></tr></table>
+ <h1>Tom</h1>
+ <p><b>Tom</b> — Hi, my name is <a onclick="current=0;render()">Tom</a> and I went to the <a onclick="current=1;render()">bank</a>.</p>
+ <h2>Story</h2><p class="divergence">Hi, my name is <a onclick="current=0;render()">Tom</a> and I went to the <a onclick="current=1;render()">bank</a>.<sup>[ledger]</sup></p><p class="divergence"><a onclick="current=0;render()">Tom</a> said the branch closed his account with no warning and nobody would explain why.<sup>[ledger]</sup></p>
+ <h2>History</h2><p class="gap">Not told yet — enrichment fills later, story never rewritten.</p>
+ <h2>See also</h2><p><a onclick="current=1;render()">bank</a> · <a onclick="current=2;render()">Bank of America</a> · <a onclick="current=3;render()">Huntington Beach</a></p>
+ <h2>References</h2><ol><li>First-mention ledger, event for Tom.</li></ol>

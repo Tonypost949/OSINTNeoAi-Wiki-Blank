@@ -1,0 +1,5 @@
+Package {
+    name: "wiki_blank"
+    version: "0.1.0"
+    entry: "wiki_blank.main"
+}

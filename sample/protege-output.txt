@@ -1,0 +1,18 @@
+GAPS AUTO-FILED: 5
+ - unresolved bank
+ - no-date (story dates)
+ - no-document (documents)
+ - unexplained-action (the actor)
+ - holder Bank of America
+
+TARGETS 5
+  bank | Filed — not contacted | Day 0: send pre-written ask (approval first); Day 4 nudge; D
+  (story dates) | Filed — not contacted | Day 0: send pre-written ask (approval first); Day 4 nudge; D
+  (documents) | Filed — not contacted | Day 0: send pre-written ask (approval first); Day 4 nudge; D
+  (the actor) | Filed — not contacted | Day 0: send pre-written ask (approval first); Day 4 nudge; D
+  Bank of America | Filed — not contacted | Day 0: send pre-written ask (approval first); Day 4 nudge; D
+
+CAMPAIGNS 1 Day 0 send / Day 4 nudge / Day 10 second nudge / then monthly
+LOG 5 rows
+
+USER SEES ONLY: Your story is being followed up in the background (5 open items). You will see results here when they clear review.
