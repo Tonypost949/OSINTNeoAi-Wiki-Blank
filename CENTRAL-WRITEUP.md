@@ -500,3 +500,36 @@ Vice versa: export AI Studio source back into this repo, test, push.
 - **feed-install-osint-stuff-2026-11-10.md** — # Feed Install — OSINT Stuff Tool Collection — 2026-11-10 / - **Name:** OSINT Stuff Tool Collection ("Cyber Detective's OSINT tools collection", by cipher387 / @cyb_detective)
 - **feed-install-ruview-2026-11-17.md** — # Feed Install — RuView (WiFi DensePose) — 2026-11-17 / - **Name:** RuView — WiFi CSI sensing platform (formerly WiFi DensePose)
 - **feed-install-shadowbroker-2026-11-10.md** — # Feed Install — ShadowBroker — 2026-11-10 / - **Tool:** ShadowBroker (v0.9.84) — real-time geospatial OSINT map aggregating live public feeds (aircraft, military, ships, satellites, news/GDELT, train
+---
+
+## Appendix 2026-12-26 — write-ups already made, beyond the first 27
+
+Tony asked if the ones already made were gotten too. First pass was only ~/workspace/osintneoai/*.md (27). Second pass searched workspace site/wiki/outreach dirs, memory, and cards. Added below; originals kept.
+
+### Site repo write-ups (~/workspace/osintneoai-github/)
+- SITE_VISION.md, SITE_AI_ROUNDUP_ORDER_2026-11-15.md, MUSE_CHANNEL.md — repo copies of governing files
+- README.md (21 lines), UNIFIED_README.md (27, 2026-11-14 unification), AGENTS.md, GOALS_INDEX.md, NOT_IN_ANY_REPO_SUMMARY.md, TASKS_REDACTED.md
+- my-words-osintneoai-site/HUNT_MUSE_CHATS.md, HUNT_MAIL.md, HUNT_FILES_AGY.md — 2026-11-15 hunt for Tony's exact website-layout words across chats/mail/files
+- index.html, newspaper_hub.html, newspaper_broadsheet_v2.html, newspaper_broadsheet_v3.html — Broadsheet builds
+- ~/workspace/osintneoai/site-edit/legal_ai_section.html, ailaws.html — site legal section builds
+- ~/workspace/osintneoai-deconstruction/RECORD_2026-12-16.md (192 lines) — osintneoai.me + GitHub deconstruction
+
+### Protege / follow-up system write-ups
+- ~/workspace/outreach-system/SYSTEM.md (86), FOLLOWUP_SYSTEM_POWERAPP_SPEC_2026-11-20.md (32), SOCIAL_OUTREACH_SYSTEM_HUNT_2026-11-20.md, TEMPLATES.md, GRANTS.md
+- ~/workspace/osintneoai-outreach-engine/README.md + variants/osintneoai/README.md
+- ~/workspace/wiki-blank/protege/followup.js + sample/protege-output.txt (2026-12-26 build)
+
+### Memory write-ups (design dictation record)
+- ~/memory/2026-10-30.md — Tom/Bank of America mention order, atom=word, three investigations, blank page (dictated 2026-10-30)
+- ~/memory/2026-11-01.md — design summary + site components beyond workspace (newspaper, market, email/fax/hardmail follow-up)
+- ~/memory/2026-11-12.md — one-file rule, SITE_VISION created
+- ~/memory/2026-11-15.md — exact-words hunt order; ~/memory/2026-11-16.md — Broadsheet site versions; ~/memory/2026-11-18.md — REA harness backend, Wikipedia page + Maltego connections
+- ~/memory/topics/ai-laws-and-systems.md, ai-laws-addon-site-detail.md — site vision summary
+- ~/memory/2026-12-17.md / 2026-12-05.md / 2026-11-30.md — OSINTNeoAi-Tools = backend engine behind workspace
+- ~/memory/2026-12-26.md — wiki-blank + protege build record
+
+### Cards
+- osintneoai-hub, osintneoai-me-github-deconstruction, osintneoai-add-ons (artifact catalog; no wiki card found)
+
+### Empty / gap
+- ~/workspace/osintneoai-my-words/ — empty directory, no write-up inside. GAP: my-words hunt results live in osintneoai-github/my-words-osintneoai-site/ above.
